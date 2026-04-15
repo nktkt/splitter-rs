@@ -1,0 +1,22 @@
+[package]
+name = "splitter-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "splitter / splitterctl binaries — CLI entry points"
+
+[[bin]]
+name = "splitter"
+path = "src/splitter.rs"
+
+[[bin]]
+name = "splitterctl"
+path = "src/splitterctl.rs"
+
+[dependencies]
+splitter-server.workspace = true
+clap.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true

@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/splitter-proto",
+    "crates/splitter-core",
+    "crates/splitter-allocation",
+    "crates/splitter-server",
+    "crates/splitter-cli",
+    "crates/splitter-client",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["atoms-co contributors (Rust port)"]
+description = "Rust port of go.atoms.co/splitter — stateful-service coordination control plane"
+repository = "https://github.com/atoms-co/splitter"
+
+[workspace.dependencies]
+splitter-proto = { path = "crates/splitter-proto" }
+splitter-core = { path = "crates/splitter-core" }
+splitter-allocation = { path = "crates/splitter-allocation" }
+splitter-server = { path = "crates/splitter-server" }
+splitter-client = { path = "crates/splitter-client" }
+
+tonic = "0.12"
+tonic-build = "0.12"
+prost = "0.13"
+prost-types = "0.13"
+tokio = { version = "1", features = ["full"] }
+tokio-stream = "0.1"
+futures = "0.3"
+async-trait = "0.1"
+thiserror = "1"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+clap = { version = "4", features = ["derive"] }
+
+[profile.release]
+lto = true
+codegen-units = 1

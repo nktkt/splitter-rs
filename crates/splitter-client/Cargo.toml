@@ -1,0 +1,16 @@
+[package]
+name = "splitter-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "splitter consumer/client library — port of lib/service"
+
+[dependencies]
+splitter-proto.workspace = true
+splitter-allocation.workspace = true
+tonic.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+futures.workspace = true
+async-trait.workspace = true
+tracing.workspace = true

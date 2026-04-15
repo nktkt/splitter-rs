@@ -1,0 +1,12 @@
+[package]
+name = "splitter-allocation"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Allocation engine — 100% faithful Rust port of go.atoms.co/splitter/pkg/allocation"
+
+[dependencies]
+thiserror.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
